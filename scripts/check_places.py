@@ -3,6 +3,7 @@
 
 검사 항목
   1. 모든 장소에 region·name·desc 항목이 비어 있지 않은 글자로 있는지
+     - region 은 맨 위 regions 목록에 있는 지역이어야 함 (없으면 어느 탭에도 안 나옴)
   2. indoor 항목이 true 또는 false 인지 (빠져 있어도 실패)
   3. image 항목이 있으면 실제로 이미지로 열리는지
      - http(s) 주소: 내려받아 응답 코드 200 이고 Content-Type 이 image/* 인지
@@ -87,6 +88,11 @@ def validate(data, offline):
     if not isinstance(places, list):
         return [(None, "places 목록이 없음")], broken
 
+    regions = data.get("regions")
+    if not isinstance(regions, list) or not regions or not all(isinstance(r, str) and r.strip() for r in regions):
+        problems.append((None, "regions 목록이 없거나, 비어 있지 않은 글자만 담고 있지 않음"))
+        regions = None
+
     checked = {}
     for i, p in enumerate(places, 1):
         label = "%d번째 장소" % i
@@ -103,6 +109,12 @@ def validate(data, offline):
                 problems.append((name, "%s: %s 항목이 없음" % (label, key)))
             elif not isinstance(v, str) or not v.strip():
                 problems.append((name, "%s: %s 항목이 비어 있거나 글자가 아님" % (label, key)))
+
+        # region 이 맨 위 regions 목록에 없으면 어느 지역 탭에도 나오지 않는다 (예: "제주도" 오타)
+        region = p.get("region")
+        if regions and isinstance(region, str) and region.strip() and region not in regions:
+            problems.append((name, "%s: region '%s'은(는) regions 목록에 없는 지역 (목록: %s)"
+                             % (label, region, ", ".join(regions))))
 
         if "indoor" not in p:
             problems.append((name, "%s: indoor 항목이 없음 (true 또는 false 필요)" % label))

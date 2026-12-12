@@ -7,6 +7,7 @@
 PR을 올리면 GitHub Actions가 `data/places.json`을 자동으로 검사합니다.
 
 - 모든 장소에 `region`·`name`·`desc`가 있는지
+- `region`이 맨 위 `regions` 목록에 있는 지역인지 (오타가 나면 어느 탭에도 안 나와요)
 - `indoor`가 `true` 또는 `false`인지
 - `image`가 있으면 실제로 이미지로 열리는지 (인터넷 주소 또는 저장소 안 그림 파일)
 
