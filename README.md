@@ -1,5 +1,7 @@
 **함가보이소** — 지역을 고르면 주말에 갈 만한 여행지를 카드와 지도로 보여 주는 웹 앱
 
+공개 사이트: https://m32k.github.io/weekend-places/
+
 ## 데이터 검사
 
 PR을 올리면 GitHub Actions가 `data/places.json`을 자동으로 검사합니다.
