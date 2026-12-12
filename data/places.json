@@ -252,6 +252,78 @@
       "source": "https://www.gyeongju.go.kr/kingmunmu/page.do?mnu_uid=4295",
       "lat": 35.7381,
       "lng": 129.4869
+    },
+    {
+      "region": "제주",
+      "name": "한라산국립공원",
+      "desc": "백록담 화구호를 품은 남한에서 가장 높은 산",
+      "kind": "산",
+      "source": "https://encykorea.aks.ac.kr/Article/E0061564",
+      "lat": 33.3614,
+      "lng": 126.5294
+    },
+    {
+      "region": "제주",
+      "name": "성산일출봉",
+      "desc": "바다에서 솟아오른 세계자연유산 해돋이 명소",
+      "kind": "산",
+      "source": "https://encykorea.aks.ac.kr/Article/E0047331",
+      "lat": 33.4589,
+      "lng": 126.9408
+    },
+    {
+      "region": "제주",
+      "name": "섭지코지",
+      "desc": "바다로 길게 뻗은 곶과 하얀 등대 언덕",
+      "kind": "해안",
+      "source": "https://encykorea.aks.ac.kr/Article/E0074985",
+      "lat": 33.424,
+      "lng": 126.9307
+    },
+    {
+      "region": "제주",
+      "name": "협재해수욕장",
+      "desc": "비양도가 보이는 은빛 모래 해변",
+      "kind": "바다",
+      "source": "https://www.yeogi.com/content/dom-ko-jeju-hotel-bx2-jeju-island-beach-best3",
+      "lat": 33.394,
+      "lng": 126.2397
+    },
+    {
+      "region": "제주",
+      "name": "함덕해수욕장",
+      "desc": "서우봉 아래 물빛이 맑은 해변",
+      "kind": "바다",
+      "source": "https://www.yeogi.com/content/dom-ko-jeju-hotel-bx2-jeju-island-beach-best3",
+      "lat": 33.5432,
+      "lng": 126.6699
+    },
+    {
+      "region": "제주",
+      "name": "국립제주박물관",
+      "desc": "탐라부터 이어진 제주 역사를 담은 박물관",
+      "kind": "박물관",
+      "source": "https://encykorea.aks.ac.kr/Article/E0069260",
+      "lat": 33.5135,
+      "lng": 126.5487
+    },
+    {
+      "region": "제주",
+      "name": "제주목 관아",
+      "desc": "조선시대 제주를 다스리던 관청 터",
+      "kind": "유적",
+      "source": "https://www.jjan.kr/articleAmp/20240513580253",
+      "lat": 33.5135,
+      "lng": 126.5216
+    },
+    {
+      "region": "제주",
+      "name": "성읍민속마을",
+      "desc": "옛 정의현 성곽과 초가가 남은 마을",
+      "kind": "마을",
+      "source": "https://www.ytn.co.kr/_ln/0126_201601071641253522",
+      "lat": 33.3869,
+      "lng": 126.8016
     }
   ]
 }
