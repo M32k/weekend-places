@@ -308,7 +308,8 @@
 
   initMap();
 
-  fetch(DATA_URL)
+  // 저장본이 있어도 서버에 새 버전이 있는지 먼저 확인 (바뀐 게 없으면 저장본 사용)
+  fetch(DATA_URL, { cache: "no-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
