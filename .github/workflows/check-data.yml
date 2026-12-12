@@ -1,12 +1,9 @@
 name: 여행지 데이터 검사
 
+# main 보호 규칙의 필수 검사로 쓰므로 경로 조건 없이 모든 PR에서 실행한다.
+# (경로 조건이 있으면 검사가 시작되지 않은 PR은 머지가 막힌다)
 on:
   pull_request:
-    paths:
-      - "data/**"
-      - "images/**"
-      - "scripts/check_places.py"
-      - ".github/workflows/check-data.yml"
   workflow_dispatch:
 
 permissions:
