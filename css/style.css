@@ -1,24 +1,48 @@
+/*
+ * 디자인: Liquid Glass × Material 3
+ * - 유리(Liquid Glass): 반투명 면 + 배경 흐림 + 위쪽 빛 반사 선 → 탭 막대, 카드, 지도 틀, 팝업
+ * - 머티리얼(Material 3): 주황 톤 팔레트, 둥근 모양 단계, 상태 레이어(마우스 올림·누름), 높이 그림자
+ */
 :root {
-  /* 대표 색: 파란색 (헤더·탭·링크 등 화면 틀) */
-  --blue-700: #1d4ed8;
-  --blue-600: #2563eb;
-  --blue-500: #3b82f6;
-  --blue-100: #dbeafe;
-  --blue-50: #eff6ff;
+  /* 대표 색: 주황색 (헤더·탭·링크 등 화면 틀) — Material 3 톤 단계 */
+  --primary: #c2410c;               /* 채운 버튼·선택 탭 (흰 글자 대비 5.2:1) */
+  --primary-strong: #9a3412;        /* 밝은 바탕 위 글자·링크 */
+  --primary-bright: #f97316;        /* 빛·강조 */
+  --primary-soft: #fdba74;
+  --primary-container: #ffedd5;     /* 연한 톤 면 */
+  --on-primary-container: #7c2d12;
 
-  /* 종류별 색: 카드 배지·카드 왼쪽 선·지도 마커·범례에 똑같이 사용 */
-  --cat-history: #c2410c;  /* 역사: 궁궐·유적·누각·한옥·사찰 */
+  /* 종류별 색: 카드 배지·카드 표시줄·지도 마커·범례에 똑같이 사용 */
+  --cat-history: #1d4ed8;  /* 역사: 궁궐·유적·누각·한옥·사찰 (대표 색과 겹치지 않게 파랑) */
   --cat-sea: #0e7490;      /* 바다: 바다·해안 */
   --cat-nature: #15803d;   /* 자연: 산 */
   --cat-culture: #7e22ce;  /* 문화: 박물관 */
   --cat-city: #be185d;     /* 도시: 전망대·마을 */
 
-  --ink: #0f172a;
-  --ink-soft: #475569;
-  --line: #e2e8f0;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --radius: 16px;
+  --ink: #1c1917;
+  --ink-soft: #57534e;
+  --bg: #fff8f1;
+
+  /* 유리 면 */
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-line: rgba(255, 255, 255, 0.75);
+  --glass-edge: rgba(124, 45, 18, 0.10);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+  /* 높이(그림자) 단계 */
+  --elev-1: 0 1px 2px rgba(124, 45, 18, 0.06), 0 2px 8px rgba(124, 45, 18, 0.06);
+  --elev-2: 0 2px 6px rgba(124, 45, 18, 0.08), 0 10px 28px rgba(124, 45, 18, 0.10);
+  --elev-3: 0 6px 16px rgba(124, 45, 18, 0.10), 0 22px 48px rgba(124, 45, 18, 0.14);
+
+  /* 모양 단계 */
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 28px;
+  --radius-full: 999px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);   /* Material 강조 곡선 */
 }
 
 * { box-sizing: border-box; }
@@ -26,13 +50,29 @@
 html { -webkit-text-size-adjust: 100%; }
 
 body {
+  position: relative;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   color: var(--ink);
   background: var(--bg);
   line-height: 1.6;
   word-break: keep-all;
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 유리가 비쳐 보일 은은한 주황 배경 (스크롤해도 고정) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40vmax 40vmax at 8% 30%, rgba(251, 146, 60, 0.28), transparent 70%),
+    radial-gradient(36vmax 36vmax at 92% 55%, rgba(253, 186, 116, 0.30), transparent 70%),
+    radial-gradient(30vmax 30vmax at 45% 100%, rgba(244, 114, 182, 0.14), transparent 70%),
+    var(--bg);
+  pointer-events: none;
 }
 
 .wrap {
@@ -42,45 +82,84 @@ body {
   padding: 0 20px;
 }
 
-/* 상단 소개 */
+/* ---------- 상단 소개 ---------- */
 .hero {
-  background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 64px 0 88px;
   color: #fff;
-  padding: 56px 0 72px;
+  background: linear-gradient(150deg, var(--primary) 0%, #b23c0b 50%, var(--primary-strong) 100%);
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+}
+
+/* 오른쪽 위로 퍼지는 빛 덩어리 */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: -220px;
+  background: radial-gradient(circle, rgba(253, 186, 116, 0.85), rgba(249, 115, 22, 0) 70%);
+}
+
+.hero::after {
+  width: 360px;
+  height: 360px;
+  right: 22%;
+  bottom: -220px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.45), rgba(251, 191, 36, 0) 70%);
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 18px rgba(124, 45, 18, 0.35);
 }
 
 .intro {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: clamp(1rem, 3vw, 1.2rem);
-  opacity: 0.92;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
 }
 
-/* 지역 선택 */
-.regions { margin-top: -32px; position: relative; z-index: 2; }
+/* ---------- 지역 선택: 떠 있는 유리 탭 막대 ---------- */
+.regions { margin-top: -40px; position: relative; z-index: 2; }
 
 .region-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px;
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  gap: 6px;
+  padding: 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-full);
+  box-shadow: var(--glass-highlight), var(--elev-3);
 }
 
 .region-tab {
+  position: relative;
   flex: 1 1 0;
   min-width: 72px;
-  padding: 12px 16px;
+  min-height: 48px;
+  padding: 10px 16px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--ink-soft);
   font: inherit;
@@ -88,73 +167,134 @@ body {
   font-size: 1rem;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  overflow: hidden;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.25s var(--ease), transform 0.2s var(--ease);
 }
 
-.region-tab:hover { background: var(--blue-50); color: var(--blue-700); }
+/* Material 상태 레이어 */
+.region-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+  pointer-events: none;
+}
 
+.region-tab:hover { color: var(--primary-strong); }
+.region-tab:hover::after { opacity: 0.08; }
+.region-tab:active::after { opacity: 0.14; }
+.region-tab:active { transform: scale(0.97); }
+
+/* 선택된 탭: 윤기 도는 주황 알약 */
 .region-tab[aria-selected="true"] {
-  background: var(--blue-600);
   color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(124, 45, 18, 0.25),
+    0 6px 16px rgba(194, 65, 12, 0.35);
 }
+
+.region-tab[aria-selected="true"]:hover { color: #fff; }
 
 .region-tab:focus-visible,
 .card:focus-visible {
-  outline: 3px solid var(--blue-500);
-  outline-offset: 2px;
+  outline: 3px solid var(--primary-strong);
+  outline-offset: 3px;
 }
 
-.region-count { margin-left: 4px; font-weight: 500; opacity: 0.75; }
+.region-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: rgba(124, 45, 18, 0.08);
+  font-size: 0.78rem;
+  font-weight: 700;
+  vertical-align: 1px;
+}
 
-/* 요약 + 범례 */
+.region-tab[aria-selected="true"] .region-count { background: rgba(255, 255, 255, 0.24); }
+
+/* ---------- 요약 + 범례 ---------- */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin: 24px 0 14px;
+  gap: 10px 16px;
+  margin: 28px 0 16px;
 }
 
-.summary { margin: 0; color: var(--ink-soft); }
-.summary strong { color: var(--blue-700); }
+.summary { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+.summary strong { color: var(--primary-strong); font-weight: 800; }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--ink-soft);
 }
 
-.legend li { display: flex; align-items: center; gap: 6px; }
+/* 범례 = Material 칩 */
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-highlight), var(--elev-1);
+}
 
 .dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--cat);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat) 18%, transparent);
   flex: none;
 }
 
-/* 카드 + 지도 배치 */
+/* ---------- 카드 + 지도 배치 ---------- */
 .layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  padding-bottom: 48px;
+  gap: 18px;
+  padding-bottom: 56px;
 }
 
-.map-panel { order: -1; }
+.map-panel {
+  order: -1;
+  padding: 6px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--glass-highlight), var(--elev-2);
+}
 
 .map {
   height: 300px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--blue-50);
+  border-radius: calc(var(--radius-l) - 6px);
+  background: var(--primary-container);
   overflow: hidden;
   z-index: 1;
 }
@@ -162,10 +302,10 @@ body {
 @media (min-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .map-panel { order: 0; position: sticky; top: 16px; }
-  .map { height: calc(100vh - 32px); max-height: 640px; min-height: 420px; }
+  .map { height: calc(100vh - 44px); max-height: 640px; min-height: 420px; }
 }
 
-/* 카드 */
+/* ---------- 카드: 유리 면 ---------- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -174,38 +314,62 @@ body {
 }
 
 .card {
-  --cat: var(--blue-600);
+  --cat: var(--primary);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 18px 18px 16px 22px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 18px 18px 16px 24px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--glass-highlight), var(--elev-1);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
-/* 카드 왼쪽 색 띠 = 지도 마커 색 */
+/* 왼쪽 둥근 표시줄 = 지도 마커 색 */
 .card::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 5px;
+  left: 9px;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: var(--radius-full);
   background: var(--cat);
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+/* 종류 색이 은은하게 번지는 빛 + 상태 레이어 */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--cat) 12%, transparent), transparent 60%);
+  opacity: 0.7;
+  transition: opacity 0.25s var(--ease);
+  pointer-events: none;
 }
 
-.card.is-active {
-  border-color: var(--cat);
-  box-shadow: 0 0 0 2px var(--cat), 0 10px 24px rgba(15, 23, 42, 0.08);
+.card:hover {
+  transform: translateY(-3px);
+  background: var(--glass-strong);
+  box-shadow: var(--glass-highlight), var(--elev-2);
 }
+
+.card:hover::after { opacity: 1; }
+.card:active { transform: translateY(-1px) scale(0.99); }
+
+.card.is-active {
+  background: var(--glass-strong);
+  box-shadow: var(--glass-highlight), 0 0 0 2px var(--cat), var(--elev-2);
+}
+
+.card > * { position: relative; z-index: 1; }
 
 .card-head {
   display: flex;
@@ -217,70 +381,110 @@ body {
 .card-kind {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 10px 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--cat) 10%, white);
+  padding: 3px 10px;
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--cat) 12%, white);
   color: var(--cat);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
 .card-num {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: var(--cat);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%),
+    var(--cat);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 6px color-mix(in srgb, var(--cat) 40%, transparent);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 800;
 }
 
-.card-name { margin: 0; font-size: 1.15rem; font-weight: 800; }
+.card-name { margin: 2px 0 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
 
 .card-desc { margin: 0; color: var(--ink-soft); flex: 1; }
 
 .card-source {
   align-self: flex-start;
-  color: var(--blue-600);
+  margin-top: 2px;
+  padding: 2px 0;
+  color: var(--primary-strong);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s var(--ease);
 }
 
-.card-source:hover { text-decoration: underline; }
+.card-source:hover { border-bottom-color: currentColor; }
 
-/* 지도 마커 (카드 번호와 같은 모양·색) */
+/* ---------- 지도 마커 (카드 번호와 같은 모양·색) ---------- */
 .pin {
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--cat);
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%),
+    var(--cat);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 3px 10px rgba(28, 25, 23, 0.35);
   color: #fff;
-  font: 800 12px/1 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  transition: transform 0.15s;
+  font: 800 12px/1 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.pin.is-active { transform: scale(1.3); }
+.pin.is-active {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cat) 25%, transparent), 0 4px 14px rgba(28, 25, 23, 0.4);
+}
 
+/* Leaflet 팝업·확대 버튼을 유리 모양으로 */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), var(--elev-2);
+}
+
+.leaflet-popup-content-wrapper { border-radius: var(--radius-s); border: 1px solid var(--glass-line); }
 .leaflet-popup-content { margin: 10px 14px; font-family: inherit; }
-.popup-name { display: block; font-weight: 800; font-size: 0.95rem; }
+.popup-name { display: block; font-weight: 800; font-size: 0.95rem; color: var(--ink); }
 .popup-kind { color: var(--cat); font-weight: 700; font-size: 0.8rem; }
 
-/* 빈 지역 · 오류 안내 */
+.leaflet-bar {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--radius-s) !important;
+  overflow: hidden;
+  box-shadow: var(--glass-highlight), var(--elev-1) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+}
+
+.leaflet-bar a:hover { color: var(--primary-strong); }
+
+/* ---------- 빈 지역 · 오류 안내 ---------- */
 .notice {
   grid-column: 1 / -1;
-  padding: 40px 20px;
+  padding: 44px 20px;
   text-align: center;
-  background: var(--card);
-  border: 1px dashed var(--blue-100);
-  border-radius: var(--radius);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px dashed var(--primary-soft);
+  border-radius: var(--radius-m);
   color: var(--ink-soft);
 }
 
@@ -291,21 +495,56 @@ body {
   font-size: 1.1rem;
 }
 
-.map .notice { height: 100%; display: grid; place-content: center; border: 0; }
+.map .notice { height: 100%; display: grid; place-content: center; border: 0; border-radius: 0; }
 
 .footer {
   padding: 24px 0 40px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--glass-edge);
   color: var(--ink-soft);
   font-size: 0.85rem;
 }
 
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 600px) {
+  /* 좁은 화면에서는 빛 덩어리가 글자 뒤로 오지 않게 작게·멀리 */
+  .hero::before { width: 300px; height: 300px; right: -170px; top: -170px; opacity: 0.7; }
+  .hero::after { display: none; }
+}
+
 @media (max-width: 480px) {
-  .region-tabs { gap: 4px; padding: 6px; }
-  .region-tab { min-width: 0; padding: 12px 6px; }
+  .hero { padding: 48px 0 80px; }
+  .region-tabs { gap: 2px; padding: 6px; border-radius: var(--radius-m); }
+  .region-tab { min-width: 0; padding: 10px 4px; border-radius: var(--radius-s); font-size: 0.95rem; }
+  .region-count { margin-left: 3px; min-width: 18px; height: 18px; padding: 0 4px; font-size: 0.7rem; }
   .map { height: 260px; }
+}
+
+/* ---------- 유리 효과를 못 쓰거나 원하지 않을 때: 불투명한 면 ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: rgba(255, 255, 255, 0.94);
+    --glass-strong: #fff;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: #fff;
+    --glass-strong: #fff;
+    --glass-blur: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --glass: #fff;
+    --glass-strong: #fff;
+    --glass-line: var(--ink-soft);
+    --ink-soft: #292524;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .card:hover, .card:active, .region-tab:active { transform: none; }
 }

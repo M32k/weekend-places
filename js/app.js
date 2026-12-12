@@ -12,7 +12,7 @@
     city:    { label: "도시", color: "var(--cat-city)",    kinds: ["전망대", "마을"] }
   };
   var CATEGORY_ORDER = ["history", "sea", "nature", "culture", "city"];
-  var FALLBACK_CATEGORY = { label: "기타", color: "var(--blue-600)" };
+  var FALLBACK_CATEGORY = { label: "기타", color: "var(--primary)" };
 
   // 장소가 없는 지역에서 지도를 비출 위치
   var REGION_VIEW = {
