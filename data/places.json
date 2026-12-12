@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주"],
+  "regions": ["서울", "부산", "강릉", "경주", "제주"],
   "places": [
     {
       "region": "서울",
@@ -171,6 +171,87 @@
       "source": "https://www.wikitree.co.kr/articles/1130794",
       "lat": 37.772,
       "lng": 128.9478
+    },
+    {
+      "region": "경주",
+      "name": "불국사",
+      "desc": "토함산 기슭에 자리한 신라 대표 사찰",
+      "kind": "사찰",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.789,
+      "lng": 129.3309
+    },
+    {
+      "region": "경주",
+      "name": "석굴암",
+      "desc": "토함산 중턱에 자리한 신라 석굴 사원",
+      "kind": "사찰",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.7948,
+      "lng": 129.3492
+    },
+    {
+      "region": "경주",
+      "name": "첨성대",
+      "desc": "경주 시내 한가운데 선 신라 천문대",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.8347,
+      "lng": 129.219
+    },
+    {
+      "region": "경주",
+      "name": "대릉원",
+      "desc": "천마총 등 신라 고분이 모인 공원",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.8389,
+      "lng": 129.2119
+    },
+    {
+      "region": "경주",
+      "name": "동궁과 월지",
+      "desc": "신라 별궁 터, 경주 대표 야경 명소",
+      "kind": "궁궐",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.8347,
+      "lng": 129.2264
+    },
+    {
+      "region": "경주",
+      "name": "국립경주박물관",
+      "desc": "신라 천년의 유물을 모은 박물관",
+      "kind": "박물관",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol166/html/post/5054.html",
+      "lat": 35.829,
+      "lng": 129.228
+    },
+    {
+      "region": "경주",
+      "name": "양동마을",
+      "desc": "세계유산에 오른 조선 양반 집성촌",
+      "kind": "마을",
+      "source": "https://www.ktriptips.com/kor/tourspot/127855",
+      "lat": 35.9958,
+      "lng": 129.2541
+    },
+    {
+      "region": "경주",
+      "name": "경주 남산",
+      "desc": "석불과 석탑이 가득한 노천 박물관",
+      "kind": "산",
+      "source": "https://www.seoul.co.kr/news/2009/12/14/20091214028003",
+      "lat": 35.7888,
+      "lng": 129.2228
+    },
+    {
+      "region": "경주",
+      "name": "문무대왕릉",
+      "desc": "감포 앞바다 바위섬에 있는 수중릉",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/kingmunmu/page.do?mnu_uid=4295",
+      "lat": 35.7381,
+      "lng": 129.4869
     }
   ]
 }
