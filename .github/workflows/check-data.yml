@@ -1,0 +1,28 @@
+name: 여행지 데이터 검사
+
+on:
+  pull_request:
+    paths:
+      - "data/**"
+      - "images/**"
+      - "scripts/check_places.py"
+      - ".github/workflows/check-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: places.json 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: region·name·desc, indoor, image 검사
+        run: python3 scripts/check_places.py
