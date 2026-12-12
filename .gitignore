@@ -1,0 +1,5 @@
+# Claude 플러그인(oh-my-claudecode) 세션 상태
+.omc/
+
+# macOS 시스템 파일
+.DS_Store
