@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>주말 어디갈까</title>
   <meta name="description" content="이번 주말, 어디 갈지 고민될 때 지역을 고르면 갈 만한 곳을 보여 줍니다.">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
       <h1 class="title">주말 어디갈까</h1>
-      <p class="intro">이번 주말, 어디 갈지 고민될 때</p>
+      <p class="intro">홈페이지 맨들기</p>
     </div>
   </header>
 
@@ -20,15 +22,25 @@
       <div class="region-tabs" id="region-tabs" role="tablist"></div>
     </nav>
 
-    <p class="summary" id="summary" aria-live="polite"></p>
+    <div class="toolbar">
+      <p class="summary" id="summary" aria-live="polite"></p>
+      <ul class="legend" id="legend" aria-label="종류별 색"></ul>
+    </div>
 
-    <section class="cards" id="cards" aria-label="갈 만한 곳"></section>
+    <div class="layout">
+      <section class="cards" id="cards" aria-label="갈 만한 곳"></section>
+      <aside class="map-panel" aria-label="지도">
+        <div class="map" id="map"></div>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="wrap">장소 설명은 각 카드의 참고 자료를 바탕으로 정리했어요. 영업시간·요금은 방문 전에 확인해 주세요.</div>
   </footer>
 
-  <script src="js/app.js?v=2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

@@ -6,133 +6,171 @@
       "name": "경복궁",
       "desc": "조선 왕궁 가운데 가장 큰 정궁",
       "kind": "궁궐",
-      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html"
+      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
+      "lat": 37.5798,
+      "lng": 126.9767
     },
     {
       "region": "서울",
       "name": "창덕궁",
       "desc": "자연과 어우러진 세계유산 궁궐",
       "kind": "궁궐",
-      "source": "https://mediahub.seoul.go.kr/archives/2019140"
+      "source": "https://mediahub.seoul.go.kr/archives/2019140",
+      "lat": 37.5824,
+      "lng": 126.9917
     },
     {
       "region": "서울",
       "name": "덕수궁",
       "desc": "도심 한가운데 자리한 조선 궁궐",
       "kind": "궁궐",
-      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html"
+      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
+      "lat": 37.5662,
+      "lng": 126.9752
     },
     {
       "region": "서울",
       "name": "N서울타워",
       "desc": "남산 위 서울의 대표 야경 명소",
       "kind": "전망대",
-      "source": "https://mediahub.seoul.go.kr/archives/179422"
+      "source": "https://mediahub.seoul.go.kr/archives/179422",
+      "lat": 37.5513,
+      "lng": 126.9883
     },
     {
       "region": "서울",
       "name": "국립중앙박물관",
       "desc": "한국 역사와 문화를 담은 국립 박물관",
       "kind": "박물관",
-      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html"
+      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
+      "lat": 37.524,
+      "lng": 126.9803
     },
     {
       "region": "서울",
       "name": "북한산국립공원",
       "desc": "백운대·인수봉이 솟은 도심 속 국립공원",
       "kind": "산",
-      "source": "https://en.wikipedia.org/wiki/Bukhansan_National_Park"
+      "source": "https://en.wikipedia.org/wiki/Bukhansan_National_Park",
+      "lat": 37.6586,
+      "lng": 126.978
     },
     {
       "region": "서울",
       "name": "북촌한옥마을",
       "desc": "경복궁 곁 전통 한옥이 모인 골목",
       "kind": "마을",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.5824,
+      "lng": 126.9859
     },
     {
       "region": "부산",
       "name": "해운대해수욕장",
       "desc": "부산을 대표하는 도심 속 해변",
       "kind": "바다",
-      "source": "https://www.metroseoul.co.kr/article/2018123100076"
+      "source": "https://www.metroseoul.co.kr/article/2018123100076",
+      "lat": 35.1593,
+      "lng": 129.1586
     },
     {
       "region": "부산",
       "name": "광안리해수욕장",
       "desc": "광안대교 야경이 펼쳐지는 해변",
       "kind": "바다",
-      "source": "https://www.ktriptips.com/kor/tourspot/126078"
+      "source": "https://www.ktriptips.com/kor/tourspot/126078",
+      "lat": 35.1509,
+      "lng": 129.1168
     },
     {
       "region": "부산",
       "name": "태종대",
       "desc": "바다 절벽 경관이 빼어난 명승지",
       "kind": "해안",
-      "source": "https://encykorea.aks.ac.kr/Article/E0059040"
+      "source": "https://encykorea.aks.ac.kr/Article/E0059040",
+      "lat": 35.0585,
+      "lng": 129.0877
     },
     {
       "region": "부산",
       "name": "해동용궁사",
       "desc": "바닷가 절벽 위에 세워진 사찰",
       "kind": "사찰",
-      "source": "https://www.reportera.co.kr/travel/haedong-yonggungsa-temple-busan/"
+      "source": "https://www.reportera.co.kr/travel/haedong-yonggungsa-temple-busan/",
+      "lat": 35.1884,
+      "lng": 129.223
     },
     {
       "region": "부산",
       "name": "감천문화마을",
       "desc": "알록달록한 계단식 집이 모인 마을",
       "kind": "마을",
-      "source": "https://www.metroseoul.co.kr/article/2018123100076"
+      "source": "https://www.metroseoul.co.kr/article/2018123100076",
+      "lat": 35.0963,
+      "lng": 129.0088
     },
     {
       "region": "부산",
       "name": "국립해양박물관",
       "desc": "영도에 있는 종합 해양 전문 박물관",
       "kind": "박물관",
-      "source": "https://m.go.seoul.co.kr/news/2016/10/03/20161003012004"
+      "source": "https://m.go.seoul.co.kr/news/2016/10/03/20161003012004",
+      "lat": 35.0787,
+      "lng": 129.0803
     },
     {
       "region": "강릉",
       "name": "경포대",
       "desc": "관동팔경의 으뜸으로 꼽히는 누각",
       "kind": "누각",
-      "source": "https://m.go.seoul.co.kr/news/2019/07/03/20190703020001"
+      "source": "https://m.go.seoul.co.kr/news/2019/07/03/20190703020001",
+      "lat": 37.7948,
+      "lng": 128.8964
     },
     {
       "region": "강릉",
       "name": "경포해변",
       "desc": "경포호 곁에 펼쳐진 동해 해변",
       "kind": "바다",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.8038,
+      "lng": 128.9099
     },
     {
       "region": "강릉",
       "name": "오죽헌",
       "desc": "신사임당과 율곡 이이가 살던 옛집",
       "kind": "유적",
-      "source": "https://m.go.seoul.co.kr/news/2019/07/03/20190703020001"
+      "source": "https://m.go.seoul.co.kr/news/2019/07/03/20190703020001",
+      "lat": 37.779,
+      "lng": 128.8801
     },
     {
       "region": "강릉",
       "name": "선교장",
       "desc": "조선 한옥이 잘 보존된 옛 양반가",
       "kind": "한옥",
-      "source": "https://m.go.seoul.co.kr/news/2019/07/03/20190703020001"
+      "source": "https://m.go.seoul.co.kr/news/2019/07/03/20190703020001",
+      "lat": 37.7862,
+      "lng": 128.8878
     },
     {
       "region": "강릉",
       "name": "정동진",
       "desc": "기차역과 바다가 맞닿은 해돋이 명소",
       "kind": "바다",
-      "source": "https://www.newsis.com/view/NISX20221211_0002119155"
+      "source": "https://www.newsis.com/view/NISX20221211_0002119155",
+      "lat": 37.6918,
+      "lng": 129.0325
     },
     {
       "region": "강릉",
       "name": "안목해변",
       "desc": "카페가 줄지어 선 커피거리 해변",
       "kind": "바다",
-      "source": "https://www.wikitree.co.kr/articles/1130794"
+      "source": "https://www.wikitree.co.kr/articles/1130794",
+      "lat": 37.772,
+      "lng": 128.9478
     }
   ]
 }
